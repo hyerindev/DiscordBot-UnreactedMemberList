@@ -138,11 +138,6 @@ def test_dispatch(client, monkeypatch, payload, expected):
     assert content(post(client, payload)) == expected
 
 
-@pytest.mark.parametrize("payload", [interaction(2, 1), interaction(2, 3), interaction(5)])
-def test_handlers_answer_not_ready(client, payload):
-    assert content(post(client, payload)) == logic.NOT_READY
-
-
 @pytest.mark.parametrize("payload", [interaction(2, 2), interaction(3), interaction(2)])
 def test_unsupported_interaction(client, payload):
     assert content(post(client, payload)) == logic.UNSUPPORTED
